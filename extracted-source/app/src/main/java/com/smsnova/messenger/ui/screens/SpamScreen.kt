@@ -42,8 +42,11 @@ fun SpamScreen(navController: NavController) {
     val modelCount by db.spamClassificationEventDao().observeSpamCountBySource("model").collectAsState(initial = 0)
     val blockedCount by db.spamClassificationEventDao().observeSpamCountBySource("blocked_number").collectAsState(initial = 0)
     val keywordCount by db.spamClassificationEventDao().observeSpamCountBySource("user_keyword").collectAsState(initial = 0)
-    val manualMarkCount by db.spamClassificationEventDao().observeSpamCountBySource("manual_mark").collectAsState(initial = 0)
+    val manualMarkCount by db.spamClassificationEventDao().observeManualMarkCount().collectAsState(initial = 0)
     val builtInCount by db.spamClassificationEventDao().observeSpamCountBySource("built_in").collectAsState(initial = 0)
+    val spamClassifiedThreadIds by db.spamClassificationEventDao().observeSpamClassifiedThreadIds().collectAsState(initial = emptyList())
+    val classifiedSpamMessageCount by db.spamClassificationEventDao().observeTotalSpamMessageCount().collectAsState(initial = 0)
+    val spamClassifiedThreadIdSet = remember(spamClassifiedThreadIds) { spamClassifiedThreadIds.toHashSet() }
     var tab by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
     var newNumber by remember { mutableStateOf("") }
@@ -51,8 +54,12 @@ fun SpamScreen(navController: NavController) {
 
     // These are unique, persisted incoming-message evaluations, not guesses based
     // on a conversation's latest snippet. Old conversations remain explicitly unknown.
-    val manualCount = blockedCount + keywordCount + manualMarkCount
-    val legacyCount = spamConvs.count { it.spamSource == null || it.spamSource == "legacy" }
+    val manualCount = blockedCount + keywordCount
+    // A conversation is historically classified only when it has at least one
+    // persisted per-message evaluation. A later rule edit must not rewrite history.
+    val legacyCount = spamConvs.count {
+        it.threadId !in spamClassifiedThreadIdSet || it.spamSource == null || it.spamSource == "legacy"
+    }
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
@@ -72,21 +79,27 @@ fun SpamScreen(navController: NavController) {
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             StatTile(stringResource(R.string.spam_total), spamConvs.size.toString(), Modifier.weight(1f))
+                            StatTile(stringResource(R.string.spam_classified_messages), classifiedSpamMessageCount.toString(), Modifier.weight(1f))
+                            StatTile(stringResource(R.string.spam_legacy), legacyCount.toString(), Modifier.weight(1f))
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             StatTile(stringResource(R.string.spam_by_model), modelCount.toString(), Modifier.weight(1f))
                             StatTile(stringResource(R.string.spam_by_rules), manualCount.toString(), Modifier.weight(1f))
+                            StatTile(stringResource(R.string.spam_by_builtin), builtInCount.toString(), Modifier.weight(1f))
                         }
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            StatTile(stringResource(R.string.spam_manual_marks), manualMarkCount.toString(), Modifier.weight(1f))
                             StatTile(stringResource(R.string.spam_blocked_numbers), blocked.size.toString(), Modifier.weight(1f))
                             StatTile(stringResource(R.string.spam_keywords), words.size.toString(), Modifier.weight(1f))
-                            StatTile(stringResource(R.string.spam_trusted), trusted.size.toString(), Modifier.weight(1f))
                         }
-                        Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            StatTile(stringResource(R.string.spam_by_builtin), builtInCount.toString(), Modifier.weight(1f))
-                            StatTile(stringResource(R.string.spam_legacy), legacyCount.toString(), Modifier.weight(1f))
+                            StatTile(stringResource(R.string.spam_trusted), trusted.size.toString(), Modifier.weight(1f))
+                            Spacer(Modifier.weight(1f))
                             Spacer(Modifier.weight(1f))
                         }
+                        NovaText(stringResource(R.string.spam_dashboard_units_note), modifier = Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (legacyCount > 0) {
                             Spacer(Modifier.height(6.dp))
                             NovaText(stringResource(R.string.spam_legacy_count, legacyCount), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -111,12 +124,13 @@ fun SpamScreen(navController: NavController) {
                         }
                         items(spamConvs, key = { it.threadId }, contentType = { "spam-conversation" }) { c ->
                             var menuOpen by remember(c.threadId) { mutableStateOf(false) }
-                            val sourceLabel = when (c.spamSource) {
-                                "model" -> stringResource(R.string.spam_source_model)
-                                "blocked_number" -> stringResource(R.string.spam_source_blocked)
-                                "user_keyword" -> stringResource(R.string.spam_source_keyword)
-                                "built_in" -> stringResource(R.string.spam_source_builtin)
-                                "manual_mark" -> stringResource(R.string.spam_source_manual)
+                            val sourceLabel = when {
+                                c.threadId !in spamClassifiedThreadIdSet -> stringResource(R.string.spam_source_legacy)
+                                c.spamSource == "model" -> stringResource(R.string.spam_source_model)
+                                c.spamSource == "blocked_number" -> stringResource(R.string.spam_source_blocked)
+                                c.spamSource == "user_keyword" -> stringResource(R.string.spam_source_keyword)
+                                c.spamSource == "built_in" -> stringResource(R.string.spam_source_builtin)
+                                c.spamSource == "manual_mark" -> stringResource(R.string.spam_source_manual)
                                 else -> stringResource(R.string.spam_source_legacy)
                             }
                             Card(

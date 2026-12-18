@@ -1038,6 +1038,47 @@ fun ChatScreen(threadId: Long, navController: NavController) {
                         )
                     }
                 }
+                if (usingPrefetched) {
+                    when (messages.loadState.refresh) {
+                        is androidx.paging.LoadState.Loading -> item {
+                            Box(
+                                Modifier.fillMaxWidth().padding(14.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                            }
+                        }
+                        is androidx.paging.LoadState.Error -> item {
+                            TextButton(
+                                onClick = { messages.retry() },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                NovaText(stringResource(R.string.retry_loading_messages))
+                            }
+                        }
+                        else -> Unit
+                    }
+                } else {
+                    when (messages.loadState.append) {
+                        is androidx.paging.LoadState.Loading -> item {
+                            Box(
+                                Modifier.fillMaxWidth().padding(14.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                            }
+                        }
+                        is androidx.paging.LoadState.Error -> item {
+                            TextButton(
+                                onClick = { messages.retry() },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                NovaText(stringResource(R.string.retry_loading_messages))
+                            }
+                        }
+                        else -> Unit
+                    }
+                }
             }
         }
         }
@@ -1285,7 +1326,7 @@ fun Bubble(msg: Message, onReact: (String) -> Unit, onReply: () -> Unit, onDelet
                         if (isSent) {
                             Spacer(Modifier.width(4.dp))
                             com.smsnova.messenger.ui.designsystem.MessageStatusIndicator(
-                                style = 0,
+                                style = ns.messageStatusStyle,
                                 status = when (msg.status) {
                                     1 -> 1
                                     2 -> 2

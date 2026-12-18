@@ -5,18 +5,12 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -27,9 +21,9 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Consistent SMS state indicator.
- * status: 0 = sending, 1 = sent, 2 = delivered, 4 = failed.
- * SMS does not provide a dependable read-receipt state, so no "read" state is shown.
- * The style argument is retained for settings compatibility with older versions.
+ * status: 0 = sending/queued, 1 = sent, 2 = delivered, 4 = failed.
+ * SMS does not provide a dependable read-receipt state, so no read state is shown.
+ * Styles: 0 = minimal, 1 = outlined circle, 2 = soft filled circle.
  */
 @Composable
 fun MessageStatusIndicator(
@@ -43,84 +37,84 @@ fun MessageStatusIndicator(
         targetState = status,
         modifier = modifier.size(size),
         transitionSpec = {
-            (fadeIn(tween(190)) + scaleIn(initialScale = 0.78f, animationSpec = tween(190))) togetherWith
-                fadeOut(tween(130))
+            (fadeIn(tween(180)) + scaleIn(initialScale = 0.82f, animationSpec = tween(180))) togetherWith
+                fadeOut(tween(120))
         },
         label = "sms-status-transition",
     ) { target ->
-        StatusGlyph(status = target, fallbackColor = color, modifier = Modifier.size(size))
+        StatusGlyph(style = style.coerceIn(0, 2), status = target, fallbackColor = color, modifier = Modifier.size(size))
     }
 }
 
 @Composable
-private fun StatusGlyph(status: Int, fallbackColor: Color, modifier: Modifier) {
-    if (status == 0) {
-        SendingGlyph(modifier)
-    } else {
-        StaticStatusGlyph(status, fallbackColor, modifier)
-    }
-}
-
-@Composable
-private fun SendingGlyph(modifier: Modifier) {
-    val transition = rememberInfiniteTransition(label = "sending-indicator")
-    val rotation by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(950), RepeatMode.Restart),
-        label = "sending-rotation",
-    )
-    Canvas(modifier = modifier) {
-        val unit = minOf(size.width, size.height)
-        val radius = unit * 0.34f
-        drawArc(
-            color = Color(0xFFFFD166),
-            startAngle = -90f + rotation,
-            sweepAngle = 275f,
-            useCenter = false,
-            topLeft = Offset(size.width / 2f - radius, size.height / 2f - radius),
-            size = Size(radius * 2f, radius * 2f),
-            style = Stroke((unit * 0.115f).coerceAtLeast(1.25f), cap = StrokeCap.Round),
-        )
-    }
-}
-
-@Composable
-private fun StaticStatusGlyph(status: Int, fallbackColor: Color, modifier: Modifier) {
+private fun StatusGlyph(style: Int, status: Int, fallbackColor: Color, modifier: Modifier) {
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
         val unit = minOf(w, h)
-        val stroke = (unit * 0.115f).coerceAtLeast(1.25f)
-        val sent = Color(0xFFE7EDF4)
-        val delivered = Color(0xFFC9E8D2)
+        val stroke = (unit * 0.115f).coerceAtLeast(1.15f)
+        val sending = Color(0xFFFFC857)
+        val sent = Color(0xFFF1F5F9)
+        val delivered = Color(0xFFB8E6C7)
         val failed = Color(0xFFFF7777)
+        val stateColor = when (status) {
+            0 -> sending
+            1 -> sent
+            2 -> delivered
+            3, 4 -> failed
+            else -> fallbackColor
+        }
+
+        if (style == 1) {
+            drawCircle(stateColor.copy(alpha = 0.9f), radius = unit * 0.43f, style = Stroke(stroke))
+        } else if (style == 2) {
+            drawCircle(stateColor.copy(alpha = 0.19f), radius = unit * 0.46f)
+        }
+
+        val inset = if (style == 0) unit * 0.06f else unit * 0.22f
+        val left = (w - unit) / 2f + inset
+        val top = (h - unit) / 2f + inset
+        val right = (w + unit) / 2f - inset
+        val bottom = (h + unit) / 2f - inset
+        val glyphStroke = if (style == 2) stroke * 0.9f else stroke
+
         when (status) {
-            1 -> drawCheck(sent, w, h, stroke, offsetX = 0f)
+            0 -> {
+                // A static clock: old queued messages must not animate forever.
+                val cx = (left + right) / 2f
+                val cy = (top + bottom) / 2f
+                val radius = (right - left) * 0.43f
+                drawCircle(sending, radius = radius, center = Offset(cx, cy), style = Stroke(glyphStroke, cap = StrokeCap.Round))
+                drawLine(sending, Offset(cx, cy), Offset(cx, cy - radius * 0.52f), glyphStroke, cap = StrokeCap.Round)
+                drawLine(sending, Offset(cx, cy), Offset(cx + radius * 0.43f, cy + radius * 0.22f), glyphStroke, cap = StrokeCap.Round)
+            }
+            1 -> drawCheck(sent, left, top, right, bottom, glyphStroke, 0f)
             2 -> {
-                drawCheck(delivered.copy(alpha = 0.78f), w, h, stroke, offsetX = -w * 0.13f)
-                drawCheck(delivered, w, h, stroke, offsetX = w * 0.15f)
+                drawCheck(delivered.copy(alpha = 0.78f), left, top, right, bottom, glyphStroke, -unit * 0.10f)
+                drawCheck(delivered, left, top, right, bottom, glyphStroke, unit * 0.12f)
             }
-            4, 3 -> {
-                drawLine(failed, Offset(w * 0.28f, h * 0.28f), Offset(w * 0.72f, h * 0.72f), stroke, cap = StrokeCap.Round)
-                drawLine(failed, Offset(w * 0.72f, h * 0.28f), Offset(w * 0.28f, h * 0.72f), stroke, cap = StrokeCap.Round)
+            3, 4 -> {
+                drawLine(failed, Offset(left + (right-left)*0.22f, top + (bottom-top)*0.22f), Offset(right - (right-left)*0.22f, bottom - (bottom-top)*0.22f), glyphStroke, cap = StrokeCap.Round)
+                drawLine(failed, Offset(right - (right-left)*0.22f, top + (bottom-top)*0.22f), Offset(left + (right-left)*0.22f, bottom - (bottom-top)*0.22f), glyphStroke, cap = StrokeCap.Round)
             }
-            else -> drawCheck(fallbackColor, w, h, stroke, offsetX = 0f)
+            else -> drawCheck(fallbackColor, left, top, right, bottom, glyphStroke, 0f)
         }
     }
 }
 
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCheck(
     color: Color,
-    w: Float,
-    h: Float,
+    left: Float,
+    top: Float,
+    right: Float,
+    bottom: Float,
     stroke: Float,
     offsetX: Float,
 ) {
     val path = Path().apply {
-        moveTo(w * 0.16f + offsetX, h * 0.53f)
-        lineTo(w * 0.39f + offsetX, h * 0.75f)
-        lineTo(w * 0.84f + offsetX, h * 0.25f)
+        moveTo(left + (right-left) * 0.08f + offsetX, top + (bottom-top) * 0.52f)
+        lineTo(left + (right-left) * 0.36f + offsetX, top + (bottom-top) * 0.78f)
+        lineTo(left + (right-left) * 0.91f + offsetX, top + (bottom-top) * 0.20f)
     }
     drawPath(path, color, style = Stroke(stroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
 }

@@ -312,11 +312,15 @@
     <string name="perf_flag_simple_nav">simpleNavTransition - no chat transition</string>
 
     <!-- Spam management dashboard -->
+    <string name="retry_loading_messages">Retry loading older messages</string>
+    <string name="spam_manual_marks">Conversations marked by you</string>
+    <string name="spam_dashboard_units_note">Message counts, conversation counts, and saved rule counts are separate. Each classified message is counted once.</string>
     <string name="spam_dashboard_subtitle">Detection overview and spam controls</string>
     <string name="spam_overview">Protection overview</string>
-    <string name="spam_total">In spam</string>
+    <string name="spam_classified_messages">Spam-classified messages</string>
+    <string name="spam_total">Spam conversations</string>
     <string name="spam_by_model">Messages detected by AI</string>
-    <string name="spam_by_rules">Manual rules and user marks</string>
+    <string name="spam_by_rules">Messages detected by custom rules</string>
     <string name="spam_blocked_numbers">Blocked numbers</string>
     <string name="spam_keywords">Keywords</string>
     <string name="spam_trusted">Trusted</string>

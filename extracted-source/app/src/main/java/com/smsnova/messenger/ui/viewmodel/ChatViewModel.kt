@@ -92,8 +92,9 @@ class ChatViewModel(app: Application, val threadId: Long) : AndroidViewModel(app
     val messages: Flow<PagingData<Message>> = Pager(
         config = PagingConfig(
             pageSize = 20,
-            initialLoadSize = 20,
-            prefetchDistance = 10,
+            // Load a useful first history window; older pages continue through Paging.
+            initialLoadSize = 60,
+            prefetchDistance = 20,
             enablePlaceholders = false,
         ),
     ) {

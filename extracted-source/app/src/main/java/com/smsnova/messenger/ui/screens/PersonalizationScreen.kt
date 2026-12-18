@@ -311,6 +311,11 @@ fun PersonalizationScreen(modifier: Modifier) {
         )
 
         SectionTitle("وضعیت ارسال پیام")
+        SettingsChipGroup(
+            options = listOf(0 to "مینیمال", 1 to "دایره‌ای", 2 to "پس‌زمینه‌دار"),
+            selected = settings.messageStatusStyle.coerceIn(0, 2),
+            onSelect = { v -> update { it.copy(messageStatusStyle = v) } },
+        )
         Surface(
             shape = RCS(18.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -318,12 +323,12 @@ fun PersonalizationScreen(modifier: Modifier) {
         ) {
             Column(Modifier.padding(14.dp)) {
                 NovaText(
-                    "نشانگر مینیمال و یکپارچه",
+                    "پیش‌نمایش وضعیت پیام",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
                 NovaText(
-                    "در حال ارسال، ارسال‌شده، تحویل‌شده و خطا با انیمیشن و رنگ‌های متمایز نمایش داده می‌شوند.",
+                    "در حال ارسال، ارسال‌شده، تحویل‌شده و خطا با نشانگرهای ثابت و رنگ‌های متمایز نمایش داده می‌شوند. انیمیشن فقط هنگام تغییر وضعیت اجرا می‌شود.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -335,7 +340,7 @@ fun PersonalizationScreen(modifier: Modifier) {
                 ) {
                     listOf(0, 1, 2, 4).forEach { state ->
                         com.smsnova.messenger.ui.designsystem.MessageStatusIndicator(
-                            style = 0,
+                            style = settings.messageStatusStyle,
                             status = state,
                             color = Color.White,
                             size = 18.dp,

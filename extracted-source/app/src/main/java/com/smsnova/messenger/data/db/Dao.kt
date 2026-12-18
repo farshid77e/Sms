@@ -274,12 +274,21 @@ interface SpamClassificationEventDao {
     @Query("SELECT * FROM spam_classification_events ORDER BY timestamp DESC")
     fun getAll(): Flow<List<SpamClassificationEvent>>
 
+    @Query("SELECT DISTINCT threadId FROM spam_classification_events WHERE isSpam=1")
+    fun observeSpamClassifiedThreadIds(): Flow<List<Long>>
+
+    @Query("SELECT COUNT(*) FROM spam_classification_events WHERE isSpam=1 AND eventKey NOT LIKE 'action:%'")
+    fun observeTotalSpamMessageCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM spam_classification_events WHERE isSpam=1 AND source='manual_mark' AND eventKey LIKE 'action:%'")
+    fun observeManualMarkCount(): Flow<Int>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(event: SpamClassificationEvent): Long
 
-    @Query("SELECT COUNT(*) FROM spam_classification_events WHERE isSpam=1 AND source=:source")
+    @Query("SELECT COUNT(*) FROM spam_classification_events WHERE isSpam=1 AND source=:source AND eventKey NOT LIKE 'action:%'")
     suspend fun countSpamBySource(source: String): Int
 
-    @Query("SELECT COUNT(*) FROM spam_classification_events WHERE isSpam=1 AND source=:source")
+    @Query("SELECT COUNT(*) FROM spam_classification_events WHERE isSpam=1 AND source=:source AND eventKey NOT LIKE 'action:%'")
     fun observeSpamCountBySource(source: String): Flow<Int>
 }

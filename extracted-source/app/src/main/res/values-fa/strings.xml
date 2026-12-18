@@ -434,11 +434,15 @@
     <string name="messages_sending_sub">شکل وضعیت ارسال و گزینه‌های ارسال</string>
 
     <!-- Spam management dashboard -->
+    <string name="retry_loading_messages">تلاش دوباره برای بارگذاری پیام‌های قدیمی</string>
+    <string name="spam_manual_marks">گفتگوهای علامت‌گذاری‌شده توسط کاربر</string>
+    <string name="spam_dashboard_units_note">آمار پیام‌ها از آمار گفتگوها و تعداد قوانین ذخیره‌شده جداست؛ هر پیام بر اساس شناسه یکتا فقط یک‌بار شمرده می‌شود.</string>
     <string name="spam_dashboard_subtitle">گزارش تشخیص و مدیریت پیام‌های ناخواسته</string>
     <string name="spam_overview">نمای کلی محافظت</string>
-    <string name="spam_total">کل اسپم</string>
+    <string name="spam_classified_messages">تعداد پیام‌های اسپمِ ثبت‌شده</string>
+    <string name="spam_total">گفتگوهای قرارگرفته در اسپم</string>
     <string name="spam_by_model">پیام‌های تشخیص‌داده‌شده با هوش مصنوعی</string>
-    <string name="spam_by_rules">قوانین دستی و علامت‌گذاری کاربر</string>
+    <string name="spam_by_rules">پیام‌های شناسایی‌شده با قوانین شخصی</string>
     <string name="spam_blocked_numbers">شماره‌های مسدود</string>
     <string name="spam_keywords">کلیدواژه‌ها</string>
     <string name="spam_trusted">مجازها</string>
