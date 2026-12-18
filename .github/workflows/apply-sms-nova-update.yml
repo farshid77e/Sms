@@ -1,0 +1,95 @@
+name: Apply SMS Nova Source Update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-sms-nova-source-update
+  cancel-in-progress: false
+
+jobs:
+  apply-build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout update package from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: update-package
+          persist-credentials: false
+
+      - name: Checkout source branch
+        uses: actions/checkout@v4
+        with:
+          ref: source-extracted
+          path: target
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Validate and apply source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="update-package/SMS-Nova-updated-source.zip"
+          test -f "$ARCHIVE"
+          unzip -tq "$ARCHIVE"
+          rm -rf target/extracted-source
+          unzip -q "$ARCHIVE" -d target
+          test -f target/extracted-source/settings.gradle.kts
+          test -f target/extracted-source/gradlew
+          test -f target/extracted-source/app/src/main/java/com/smsnova/messenger/ui/designsystem/MessageStatusIndicator.kt
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build updated APK
+        working-directory: target/extracted-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Commit verified source to source-extracted
+        working-directory: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extracted-source
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Apply SMS Nova source improvements"
+            git push origin HEAD:source-extracted
+          fi
+
+      - name: Create updated source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd target
+          zip -qr ../SMS-Nova-updated-source-verified.zip extracted-source \
+            -x "*/build/*" "*/.gradle/*" "*/.git/*"
+
+      - name: Upload updated source
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMS-Nova-updated-source-verified
+          path: SMS-Nova-updated-source-verified.zip
+          retention-days: 14
+
+      - name: Upload updated debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMS-Nova-updated-debug-apk
+          path: target/extracted-source/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
