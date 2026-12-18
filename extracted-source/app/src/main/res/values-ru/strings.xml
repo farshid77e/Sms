@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">SMS Nova</string>
+    <string name="messages">Сообщения</string>
+    <string name="settings">Настройки</string>
+    <string name="search">Поиск</string>
+    <string name="trash">Корзина</string>
+    <string name="spam">Спам</string>
+    <string name="send">Отправить</string>
+    <string name="message">Сообщение</string>
+    <string name="no_conversations">Нет диалогов</string>
+    <string name="restore">Восстановить</string>
+    <string name="trash_empty">Корзина пуста</string>
+    <string name="no_spam">Нет спама</string>
+    <string name="perf_flag_simple_nav">simpleNavTransition - без анимации чата</string>
+</resources>

@@ -1,0 +1,5 @@
+HSPLcom/smsnova/messenger/MainActivity;->**(**)**
+HSPLcom/smsnova/messenger/ui/screens/ConversationListScreen;->**(**)**
+HSPLandroidx/compose/foundation/pager/**;->**(**)**
+HSPLandroidx/room/**;->**(**)**
+HSPLandroidx/paging/**;->**(**)**

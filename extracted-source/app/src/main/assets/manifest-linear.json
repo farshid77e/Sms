@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "model": "spam.lin",
+  "normalizer": 1,
+  "features": 1,
+  "size": 3397746,
+  "sha256": "90055ac99e66590fcb1e3871b6bd2a85435e07f3b0c4603ac2da8ef3c16ca187",
+  "metrics": {
+    "rows": 9146,
+    "spamRows": 6405,
+    "folds": 5,
+    "threshold": 0.6868409514427185,
+    "realHiddenRate": 0.03976650857351332,
+    "spamCaughtRate": 0.9391100702576113,
+    "auc": 0.9887400992418307,
+    "macroAccuracy": 0.9501688159190207
+  }
+}

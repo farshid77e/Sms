@@ -1,0 +1,339 @@
+<resources>
+    <string name="app_name">SMS Nova</string>
+    <string name="messages">Messages</string>
+    <string name="settings">Settings</string>
+    <string name="debug">Debug</string>
+    <string name="debug_sub">Logs and sync status</string>
+    <string name="search">Search</string>
+    <string name="trash">Trash</string>
+    <string name="spam">Spam</string>
+    <string name="send">Send</string>
+    <string name="message">Message</string>
+    <string name="no_conversations">No conversations yet</string>
+    <string name="restore">Restore</string>
+    <string name="trash_empty">Trash is empty</string>
+    <string name="no_spam">No spam messages</string>
+
+    <!-- Common actions -->
+    <string name="back">Back</string>
+    <string name="more">More</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="add">Add</string>
+    <string name="create">Create</string>
+    <string name="block">Block</string>
+    <string name="unblock">Unblock</string>
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+    <string name="hide">Hide</string>
+    <string name="unhide">Unhide</string>
+    <string name="archive">Archive</string>
+    <string name="show">Show</string>
+    <string name="sync_now">Sync now</string>
+    <string name="copy">Copy</string>
+    <string name="reply">Reply</string>
+    <string name="set_as_default">Set as default</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlock_biometric">Unlock with biometric</string>
+    <string name="unknown">Unknown</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+
+    <!-- Conversations -->
+    <string name="new_message">New message</string>
+    <string name="new_message_subtitle">Send an SMS or MMS</string>
+    <string name="compose_to">To (phone number)</string>
+    <string name="send_message">Send message</string>
+    <string name="sending">Sending…</string>
+    <string name="unread_summary">%1$d unread · %2$d conversations</string>
+    <string name="conversation_count">%1$d conversations</string>
+    <string name="inbox_empty">Your inbox is empty</string>
+    <string name="filter_all">All</string>
+    <string name="filter_unread">Unread</string>
+    <string name="filter_pinned">Pinned</string>
+    <string name="search_placeholder">Search messages or contacts</string>
+    <string name="default_banner_title">Make SMS Nova your default</string>
+    <string name="default_banner_body">Send, receive and schedule messages in one place.</string>
+    <string name="diagnostics">Diagnostics</string>
+    <string name="syncing">Syncing…</string>
+    <string name="diagnostics_status">Default SMS: %1$s  •  SMS permission: %2$s</string>
+    <string name="diagnostics_rows">Rows read: %1$d  •  Saved conversations: %2$d</string>
+    <string name="diagnostics_error">Last error: %1$s</string>
+    <string name="loading_messages">Loading your messages…</string>
+    <string name="empty_inbox_body">New messages will appear here.</string>
+    <string name="empty_unread">No unread messages</string>
+    <string name="empty_unread_body">You are all caught up.</string>
+    <string name="empty_pinned">No pinned chats</string>
+    <string name="empty_pinned_body">Pin a chat from its menu.</string>
+    <string name="no_messages_yet">No messages yet</string>
+    <string name="pinned">Pinned</string>
+    <string name="muted">Muted</string>
+    <string name="conversation_options">Conversation options</string>
+    <string name="menu_banking">Banking messages</string>
+    <string name="menu_spam_blocked">Spam &amp; blocked</string>
+    <string name="menu_backup">Backup &amp; restore</string>
+
+    <!-- Chat -->
+    <string name="chat">Chat</string>
+    <string name="sms">SMS</string>
+    <string name="sim_auto">Auto</string>
+    <string name="sim_label">SIM %1$d</string>
+    <string name="record_voice">Record voice message</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="say_hello">Say hello to %1$s</string>
+    <string name="replying_to">Replying to %1$s</string>
+    <string name="voice_message">Voice message</string>
+    <string name="voice_message_duration">Voice message · %1$ds</string>
+
+    <!-- Spam and blocking -->
+    <string name="spam_blocking">Spam &amp; blocking</string>
+    <string name="spam_blocking_subtitle">Blocked senders and keywords</string>
+    <string name="tab_messages">Messages</string>
+    <string name="tab_numbers">Numbers</string>
+    <string name="tab_keywords">Keywords</string>
+    <string name="spam_empty_body">Messages from blocked senders appear here.</string>
+    <string name="number">Number</string>
+    <string name="keyword">Keyword</string>
+    <string name="no_blocked_numbers">No blocked numbers</string>
+    <string name="no_blocked_numbers_body">Add a number above.</string>
+
+    <!-- Search -->
+    <string name="conversations">Conversations</string>
+    <string name="no_results">No results</string>
+    <string name="no_results_body">Try another name, number or word.</string>
+
+    <!-- Backup and restore -->
+    <string name="backup_restore">Backup &amp; restore</string>
+    <string name="backup_subtitle">Keep your messages safe</string>
+    <string name="backup_created">Backup created</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="restore_done">Restore done. Restart the app.</string>
+    <string name="restore_failed">Restore failed: %1$s</string>
+    <string name="export_backup">Export backup</string>
+    <string name="export_backup_body">Save a .zip copy of the database</string>
+    <string name="import_backup">Import backup</string>
+    <string name="import_backup_body">Restore the database from a .zip file</string>
+    <string name="restart_after_restore">Restart the app after a restore.</string>
+
+    <!-- Lock screen -->
+    <string name="locked_title">SMS Nova is locked</string>
+    <string name="locked_body">Unlock to read your messages.</string>
+
+    <!-- Quick replies -->
+    <string name="quick_replies">Quick replies</string>
+    <string name="quick_replies_subtitle">Reusable message templates</string>
+    <string name="new_quick_reply">New quick reply</string>
+    <string name="edit_quick_reply">Edit quick reply</string>
+    <string name="quick_replies_empty">No quick replies yet</string>
+    <string name="quick_replies_empty_body">Tap + to add your first template.</string>
+    <string name="title_label">Title</string>
+    <string name="content_label">Content</string>
+
+    <!-- Banking -->
+    <string name="banking">Banking</string>
+    <string name="banking_subtitle">Bank and payment messages</string>
+    <string name="banking_empty">No banking messages</string>
+    <string name="banking_empty_body">Bank messages will be collected here.</string>
+
+    <!-- Trash -->
+    <string name="trash_subtitle">Deleted conversations</string>
+    <string name="trash_empty_body">Deleted conversations stay here until you restore them.</string>
+
+    <!-- Scheduled -->
+    <string name="scheduled">Scheduled</string>
+    <string name="scheduled_subtitle">Messages waiting to be sent</string>
+    <string name="scheduled_empty">No scheduled messages</string>
+    <string name="scheduled_empty_body">Schedule a message from a chat to see it here.</string>
+    <string name="scheduled_to">To %1$s · %2$s</string>
+
+    <!-- Hidden -->
+    <string name="hidden">Hidden</string>
+    <string name="hidden_subtitle">Chats kept out of the inbox</string>
+    <string name="hidden_empty">No hidden conversations</string>
+    <string name="hidden_empty_body">Hide a chat from its menu to keep it here.</string>
+
+    <!-- Archive -->
+    <string name="menu_archive">Archive</string>
+    <string name="archive_subtitle">Chats moved out of the inbox</string>
+    <string name="archive_empty">No archived chats</string>
+    <string name="archive_empty_body">Archive a chat from its long-press menu to keep it here.</string>
+    <string name="unarchive">Restore to inbox</string>
+    <string name="sync_failed">Sync failed: %1$s</string>
+
+    <!-- Channels -->
+    <string name="channels">Channels</string>
+    <string name="channels_subtitle">Broadcast to groups of numbers</string>
+    <string name="new_channel">New channel</string>
+    <string name="channels_empty">No channels yet</string>
+    <string name="channels_empty_body">Create a channel to send one message to many numbers.</string>
+    <string name="broadcast_channel">Broadcast channel</string>
+    <string name="broadcast_first">Send the first broadcast below.</string>
+    <string name="broadcast_hint">Broadcast…</string>
+    <string name="send_broadcast">Send broadcast</string>
+    <string name="name_label">Name</string>
+    <string name="description_label">Description</string>
+    <string name="recipients_label">Recipients (comma-separated numbers)</string>
+    <string name="broadcast_sender">broadcast</string>
+
+    <!-- Settings -->
+    <string name="settings_version">SMS Nova · Version %1$s</string>
+    <string name="group_conversations">Conversations</string>
+    <string name="group_appearance">Appearance &amp; sounds</string>
+    <string name="group_security">Security &amp; data</string>
+    <string name="group_about">About</string>
+    <string name="settings_spam_sub">Blocked numbers, keywords, spam</string>
+    <string name="settings_trash_sub">Deleted messages and restore</string>
+    <string name="scheduled_messages">Scheduled messages</string>
+    <string name="settings_scheduled_sub">Pending scheduled sends</string>
+    <string name="settings_quick_sub">Message templates</string>
+    <string name="settings_channels_sub">Broadcast to groups of numbers</string>
+    <string name="settings_banking_sub">Bank and payment messages</string>
+    <string name="appearance">Appearance</string>
+    <string name="settings_appearance_sub">Theme, color palette and style</string>
+    <string name="notifications_popups">Notifications &amp; popups</string>
+    <string name="settings_notifications_sub">Tones, OTP popup</string>
+    <string name="tabs_gestures">Tabs &amp; gestures</string>
+    <string name="settings_tabs_sub">Custom tabs and default filter</string>
+    <string name="language">Language</string>
+    <string name="settings_language_sub">App language selection</string>
+    <string name="lock_security">Lock &amp; security</string>
+    <string name="settings_lock_sub">App lock and hidden chats</string>
+    <string name="settings_backup_sub">Export and import a .zip file</string>
+    <string name="about">About</string>
+    <string name="settings_about_sub">Version and app information</string>
+    <string name="info_notifications">Notification tones, quick reply and OTP popup settings are used from the system notification settings.</string>
+    <string name="palette_caption">Aurora palette</string>
+    <string name="theme_mode">Theme mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_note">Dark mode follows the system setting by default.</string>
+    <string name="color_palette">Color palette</string>
+    <string name="selected">Selected</string>
+    <string name="language_supported">Supported languages: English, Persian (fa), Arabic (ar) and Russian (ru). Change the app language in the system settings.</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="about_body">Offline SMS and MMS messenger. Works as the default SMS app.</string>
+    <string name="app_lock">App lock (biometric)</string>
+    <string name="lock_note">The app asks for biometric or device credential unlock at start.</string>
+
+    <!-- Notifications -->
+    <string name="channel_messages">Messages</string>
+    <string name="mark_read">Mark read</string>
+    <string name="channel_otp">OTP Codes</string>
+    <string name="channel_otp_desc">One-time password codes</string>
+    <string name="otp_title">OTP Code from %1$s</string>
+    <string name="otp_text">Code: %1$s (tap to copy)</string>
+    <string name="otp_from">OTP from %1$s</string>
+    <!-- Language, notifications and inbox settings -->
+    <string name="language_system">System default</string>
+    <string name="language_persian">Persian</string>
+    <string name="language_english">English</string>
+    <string name="language_restart_note">The app restarts to apply the new language.</string>
+    <string name="notifications_title">Message notifications</string>
+    <string name="notifications_note">Show a notification for each new message.</string>
+    <string name="otp_popup_title">Code popup</string>
+    <string name="otp_popup_note">Show one-time codes in a floating window.</string>
+    <string name="inbox_filter_title">Default inbox filter</string>
+    <string name="inbox_filter_note">The filter that opens first.</string>
+    <string name="bubble_style">Bubble shape</string>
+    <string name="bubble_round">Round</string>
+    <string name="bubble_soft">Soft</string>
+    <string name="bubble_square">Square</string>
+    <string name="bubble_color">Bubble color</string>
+    <string name="custom_tabs">Custom tabs</string>
+    <string name="custom_tabs_note">A tab shows conversations that contain the keyword. Leave the keyword empty to show all.</string>
+    <string name="tab_name">Tab name</string>
+    <string name="tab_keyword">Keyword</string>
+    <string name="add_tab">Add tab</string>
+    <string name="biometric_title">Unlock SMS Nova</string>
+    <string name="biometric_subtitle">Use biometric or device credential</string>
+    <string name="authentication_failed">Authentication failed</string>
+    <string name="close">Close</string>
+    <string name="copied">Copied</string>
+    <string name="grant">Grant</string>
+    <string name="test_otp_popup">Test OTP popup</string>
+    <string name="overlay_permission_title">Display over other apps</string>
+    <string name="overlay_granted">Granted</string>
+    <string name="overlay_not_granted">Not granted</string>
+    <string name="overlay_explain">Needed to show the code card over other apps.</string>
+    <!-- Onboarding -->
+    <string name="onboard_title_1">Welcome to SMS Nova</string>
+    <string name="onboard_body_1">A fast, private SMS messenger with smart tools.</string>
+    <string name="onboard_title_2">Smart inbox</string>
+    <string name="onboard_body_2">Tabs, swipe actions and custom filters keep you organized.</string>
+    <string name="onboard_title_3">You are in control</string>
+    <string name="onboard_body_3">Backup, privacy and appearance are all in Settings.</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="get_started">Get started</string>
+    <string name="filter_banking">Banking</string>
+    <string name="filter_otp">OTP</string>
+    <string name="avatar_color">Avatar color</string>
+    <string name="swipe_archive">Archive</string>
+    <string name="swipe_delete">Delete</string>
+    <string name="swipe_pin">Pin</string>
+
+    <string name="swipe_actions">Swipe actions</string>
+    <string name="swipe_actions_sub">Switch tabs by swiping, long press for actions</string>
+    <string name="swipe_left">Swipe left</string>
+    <string name="swipe_right">Swipe right</string>
+    <string name="swipe_sensitivity">Sensitivity</string>
+    <string name="swipe_none">None</string>
+    <string name="swipe_mark_read">Mark read</string>
+    <string name="swipe_mute">Mute</string>
+    <string name="swipe_trash">Trash</string>
+    <string name="sensitivity_low">Low</string>
+    <string name="sensitivity_normal">Normal</string>
+    <string name="sensitivity_high">High</string>
+
+
+    <string name="personalization">Appearance &amp; personalization</string>
+    <string name="personalization_sub">Theme, colors, fonts, bubbles and more</string>
+
+    <string name="color_picker_title">Color picker</string>
+    <string name="color_picker_hue">Hue</string>
+    <string name="color_picker_sat_val">Saturation / Brightness</string>
+    <string name="color_picker_alpha">Alpha</string>
+    <string name="color_picker_contrast_warn">Warning: text contrast below 4.5:1</string>
+    <string name="color_picker_cancel">Cancel</string>
+    <string name="color_picker_confirm">Confirm</string>
+
+    <string name="selected_count">%1$d selected</string>
+    <string name="select_all">Select all</string>
+    <string name="undo">Undo</string>
+    <string name="archived">Archived</string>
+    <string name="moved_to_trash">Moved to Trash</string>
+    <string name="perf_flag_simple_nav">simpleNavTransition - no chat transition</string>
+
+    <!-- Spam management dashboard -->
+    <string name="spam_dashboard_subtitle">Detection overview and spam controls</string>
+    <string name="spam_overview">Protection overview</string>
+    <string name="spam_total">In spam</string>
+    <string name="spam_by_model">Messages detected by AI</string>
+    <string name="spam_by_rules">Manual rules and user marks</string>
+    <string name="spam_blocked_numbers">Blocked numbers</string>
+    <string name="spam_keywords">Keywords</string>
+    <string name="spam_trusted">Trusted</string>
+    <string name="spam_legacy_count">%1$d older conversations have no saved detection source</string>
+    <string name="spam_trusted_tab">Trusted</string>
+    <string name="spam_source_model">AI model</string>
+    <string name="spam_source_blocked">Blocked number</string>
+    <string name="spam_source_keyword">Your keyword</string>
+    <string name="spam_source_builtin">Built-in rule</string>
+    <string name="spam_source_legacy">Older / unknown</string>
+    <string name="spam_open_conversation">Open conversation</string>
+    <string name="spam_restore_once">Restore this conversation</string>
+    <string name="spam_trust_sender">Always trust this sender</string>
+    <string name="spam_no_trusted">No trusted senders</string>
+    <string name="spam_no_trusted_body">Senders you trust will appear here.</string>
+    <string name="spam_remove_trust">Remove trust</string>
+    <string name="spam_by_builtin">Messages detected by built-in rules</string>
+    <string name="spam_legacy">Older / unknown</string>
+    <string name="spam_source_manual">Manually marked</string>
+</resources>

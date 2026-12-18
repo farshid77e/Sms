@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">SMS Nova</string>
+    <string name="messages">الرسائل</string>
+    <string name="settings">الإعدادات</string>
+    <string name="search">بحث</string>
+    <string name="trash">المهملات</string>
+    <string name="spam">الرسائل غير المرغوب</string>
+    <string name="send">إرسال</string>
+    <string name="message">رسالة</string>
+    <string name="no_conversations">لا توجد محادثات</string>
+    <string name="restore">استعادة</string>
+    <string name="trash_empty">المهملات فارغة</string>
+    <string name="no_spam">لا توجد رسائل غير مرغوب</string>
+    <string name="perf_flag_simple_nav">simpleNavTransition - بدون أنيميشن الدردشة</string>
+</resources>

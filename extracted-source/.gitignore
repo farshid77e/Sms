@@ -1,0 +1,27 @@
+# Gradle / build outputs
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+captures/
+.cxx/
+
+# Local config and signing secrets
+local.properties
+gradle.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Root deliverables
+SMS-Nova-*-source.zip
