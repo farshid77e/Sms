@@ -1,0 +1,44 @@
+
+name: Extract SMS Nova source ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="SMS-Nova-2.0.65-source.zip"
+          test -f "$archive"
+          mkdir -p extracted-source
+          unzip -q "$archive" -d extracted-source
+          test -n "$(find extracted-source -type f -print -quit)"
+          echo "Extracted files: $(find extracted-source -type f | wc -l)"
+          du -sh extracted-source
+
+      - name: Publish extracted source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C source-extracted
+          git add extracted-source
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "Extract SMS Nova 2.0.65 source"
+          git push -u origin source-extracted --force
